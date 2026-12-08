@@ -20,10 +20,10 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Lint code
-        uses: echo 'Linting Repository'
+        run: echo 'Linting Repository'
 
       - name: Run unit tests
-        uses: echo 'Running unit tests'
+        run: echo 'Running unit tests'
 
   build-and-push-ecr-image:
     name: Continuous Delivery
