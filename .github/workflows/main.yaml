@@ -55,7 +55,6 @@ jobs:
           sudo rm -rf /usr/local/lib/android
           sudo rm -rf /opt/ghc
           sudo rm -rf /opt/hostedtoolcache/CodeQL
-          sudo docker system prune -af
 
       - name: Build, tag and push image to Amazon ECR
         id: build-image
@@ -86,13 +85,11 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v1
 
-      - name: Free up disk space
+      - name: Stop old container & free disk space before pull
         run: |
-          sudo rm -rf /usr/share/dotnet
-          sudo rm -rf /usr/local/lib/android
-          sudo rm -rf /opt/ghc
-          sudo rm -rf /opt/hostedtoolcache/CodeQL
-          sudo docker system prune -af
+          docker stop studentperformance || true
+          docker rm studentperformance || true
+          docker system prune -af
 
       - name: Pull latest images
         run: |
